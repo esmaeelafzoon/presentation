@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>اقتصاد نرم‌افزار: تنوع برند، کپی‌برداری غیرمجاز، Shareware و رایانش ابری</title>
+
+  <!-- Approved Fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Approved Libraries (Exact Pinned URLs) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* 2. RTL Persian + Editorial Font Mapping */
+      --font-headline: 'Vazirmatn', 'Noto Naskh Arabic', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Noto Naskh Arabic', sans-serif;
+      --font-label: 'Geist Mono', 'Vazirmatn', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* 3. Shared Design Foundation Tokens */
+      --positive: #2b6e52;
+      --warning: #b86e00;
+      --focus: #1f4e5f;
+
+      /* Soft semantic tints derived for badges/callouts */
+      --tint-gold: #fdf4d7;
+      --tint-petrol: #e8f0f2;
+      --tint-pine: #e7f2ed;
+      --tint-brick: #fbeae7;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.4rem + 2.2vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.78rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+
+    .container * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 72ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Briefing Dossier Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-start {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .dossier-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      direction: ltr;
+    }
+
+    /* Hero */
+    .hero {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-bottom: var(--card-border);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      max-width: 68ch;
+      margin-bottom: var(--space-lg);
+      line-height: 1.6;
+    }
+    .hero-toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .toc-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      min-height: 44px;
+    }
+    .toc-card:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      direction: ltr;
+      text-align: right;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .toc-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Section Framing */
+    .chapter-section {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--card-border);
+    }
+    .chapter-section:last-of-type {
+      border-bottom: none;
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin-bottom: var(--space-xs);
+    }
+    .section-deck {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-lg);
+      max-width: 72ch;
+    }
+
+    /* Figure Cards & Asides */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-box h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Math Display */
+    .math-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .math-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .math-card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .eq-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      background: var(--tint-petrol);
+      color: var(--secondary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .math-box {
+      direction: ltr;
+      text-align: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      font-size: 1.05rem;
+    }
+    .math-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling Mechanism ══════════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin: var(--space-lg) 0 var(--space-2xl);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 18vh 0 28vh;
+    }
+    .step {
+      min-height: 62vh;
+      display: grid;
+      align-content: center;
+      padding: var(--space-sm) 0;
+    }
+    @media (max-width: 900px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 52vh;
+        top: 0;
+        z-index: 5;
+        background: var(--background);
+        padding: var(--space-sm) 0;
+        border-bottom: var(--card-border);
+      }
+      .steps { padding: 4vh 0 8vh; }
+      .step { min-height: 46vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* ══ end PIN CORE ════════════════════════════════════════════════════════ */
+
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.48;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-color: var(--secondary);
+      box-shadow: 0 4px 18px color-mix(in srgb, var(--on-surface) 6%, transparent);
+    }
+    .step-idx {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-xs);
+    }
+    .step-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--tint-petrol);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      direction: ltr;
+    }
+    .step-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .step-card p {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+    .step-formula-pill {
+      margin-top: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.88rem;
+      direction: ltr;
+      text-align: center;
+    }
+
+    /* Graphic Frame inside Sticky Pin & Labs */
+    .chart-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      width: 100%;
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .chart-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .chart-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .swatch-1 { background: var(--data-1); }
+    .swatch-2 { background: var(--data-2); }
+    .swatch-3 { background: var(--data-3); }
+    .swatch-4 { background: var(--data-4); }
+    .swatch-ctx { background: var(--data-context); }
+
+    .svg-box {
+      width: 100%;
+      min-height: 330px;
+      position: relative;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .chart-source {
+      margin-top: var(--space-xs);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* SVG Transition Helpers */
+    .svg-line {
+      transition: all var(--dur-long) var(--ease-out);
+    }
+    .svg-dot {
+      transition: cx var(--dur-long) var(--ease-out), cy var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      transition: all var(--dur-long) var(--ease-out);
+    }
+    .svg-label-fa {
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Interactive Lab Layout */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-group {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .control-label-row label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--secondary);
+      direction: ltr;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    input[type="number"].num-input {
+      width: 76px;
+      padding: 0.3rem 0.45rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      direction: ltr;
+      text-align: center;
+      min-height: 36px;
+    }
+    .control-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: 0.15rem;
+    }
+
+    /* Preset Buttons */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* KPI / Stat Tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-tile.is-gold { border-top-color: var(--data-2); }
+    .kpi-tile.is-pine { border-top-color: var(--data-3); }
+    .kpi-tile.is-brick { border-top-color: var(--data-4); }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      direction: ltr;
+      text-align: right;
+      margin-top: 0.15rem;
+    }
+    .kpi-delta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.1rem;
+    }
+    .delta-pos { color: var(--positive); }
+    .delta-neg { color: var(--data-4); }
+    .delta-neutral { color: var(--on-surface-variant); }
+
+    /* Status Callout */
+    .status-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-right: 4px solid var(--secondary);
+      background: var(--tint-petrol);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .status-banner.is-pine {
+      background: var(--tint-pine);
+      border-right-color: var(--data-3);
+    }
+    .status-banner.is-gold {
+      background: var(--tint-gold);
+      border-right-color: var(--data-2);
+    }
+    .status-banner.is-brick {
+      background: var(--tint-brick);
+      border-right-color: var(--data-4);
+    }
+
+    /* Collapsible Proof / Details */
+    details.proof-box {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.proof-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.proof-box summary::-webkit-details-marker { display: none; }
+    details.proof-box[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    table.briefing-table th {
+      text-align: right;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.86rem;
+    }
+    table.briefing-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    table.briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Takeaways Numbered Index List */
+    .takeaway-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .takeaway-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      direction: ltr;
+    }
+    .takeaway-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .takeaway-card p {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Bar chart / Threshold meter */
+    .meter-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+      margin: var(--space-xs) 0;
+    }
+    .meter-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* In-flow reveal scenes */
+    .scene {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .scene.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-top: var(--section-rule);
+      margin-top: var(--space-xl);
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 var(--space-md); }
+      .figure-card, .lab-panel { padding: var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- ══ HERO / DOSSIER HEADER ═══════════════════════════════════════════ -->
+    <header class="hero">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">دوسیه تحلیلی اقتصاد دیجیتال</span>
+          <span class="dossier-meta">فصل چهارم: اقتصاد صنعت نرم‌افزار · از بخش ۴-۵-۱ تا پایان فصل</span>
+        </div>
+        <span class="dossier-code">REF // JAHANGARD P.147+ · OZ SHY CH.3</span>
+      </div>
+
+      <h1 class="hero-title">تنوع برند، کپی‌برداری غیرمجاز، نسخه Shareware و گذار به ابر</h1>
+      <p class="standfirst">
+        چگونه سازگاری یک‌طرفه‌ی نرم‌افزارها به ضرر تنوع اختصاصی خودِ برند تمام می‌شود، چرا چشم‌پوشی از دزدی نرم‌افزاری گاهی سود شرکت را دوچندان می‌کند، و رایانش ابری چگونه معادلات کلاسیک اقتصاد نرم‌افزار را بازنویسی کرده است؟
+      </p>
+
+      <nav class="hero-toc" aria-label="سرفصل‌های پژوهش">
+        <a href="#sec-brand-variety" class="toc-card">
+          <span class="toc-num">01 // ۴-۵-۱</span>
+          <span class="toc-title">تعیین نوع برند مخصوص نرم‌افزار</span>
+          <span class="toc-sub">تعادل انطباق مطلوبیت، نمودار ۴-۲ و پارادوکس سازگاری جزئی (قضیه ۳.۷)</span>
+        </a>
+        <a href="#sec-piracy" class="toc-card">
+          <span class="toc-num">02 // ۴-۶</span>
+          <span class="toc-title">اقتصاد کپی‌برداری غیرمجاز (Piracy)</span>
+          <span class="toc-sub">تضاد اثر افت فروش با اثر مثبت شبکه و شرط سودآوری عدم قفل‌گذاری (قضیه ۳.۹)</span>
+        </a>
+        <a href="#sec-shareware" class="toc-card">
+          <span class="toc-num">03 // ۴-۷</span>
+          <span class="toc-title">قیمت‌گذاری تفکیکی و Shareware</span>
+          <span class="toc-sub">استراتژی کالای آسیب‌دیده، شرط سازگاری انگیزشی و قضیه ۳.۱۲</span>
+        </a>
+        <a href="#sec-cloud" class="toc-card">
+          <span class="toc-num">04 // ۴-۸</span>
+          <span class="toc-title">آینده نرم‌افزار و رایانش ابری</span>
+          <span class="toc-sub">گذار از دیسک‌سخت به SaaS، مدل Pay-as-you-go و ۵ نکته کلیدی فصل</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ══ SECTION 1: BRAND-SPECIFIC VARIETY ═══════════════════════════════ -->
+    <section id="sec-brand-variety" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۱</span>
+          <span class="dossier-meta">بخش ۴-۵-۱ کتاب اقتصاد دیجیتال جهانگرد (ص ۱۴۷) · بخش ۳.۴ کتاب Oz Shy</span>
+        </div>
+        <span class="dossier-code">MODEL 3.4 // EQ 4-18 TO 4-20</span>
+      </div>
+
+      <h2 class="section-heading">سازگاری یک‌طرفه، تنوع اختصاصی خودِ برند را کاهش می‌دهد</h2>
+      <p class="section-deck">
+        در بازاری با دو سیستم‌عامل یا پلتفرم نرم‌افزاری <bdi dir="ltr">A</bdi> و <bdi dir="ltr">B</bdi> و تعداد ثابت برنامه‌نویس، اگر برند <bdi dir="ltr">A</bdi> سازگاری خود با برنامه‌های <bdi dir="ltr">B</bdi> را بالا ببرد، برنامه‌نویسان برای رسیدن به تعادل مطلوبیت به سمت نوشتن نرم‌افزارهای اختصاصی برند رقیب <bdi dir="ltr">B</bdi> کوچ می‌کنند.
+      </p>
+
+      <!-- Sticky Scrollytelling: Figure 4-2 / 3.2 -->
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="chart-shell">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">نمودار ۴-۲: تعادل تنوع مؤثر نرم‌افزاری (شبیه‌سازی Figure 3.2)</div>
+                <div class="chart-sub" id="scrollySub">توزیع برنامه‌نویسان میان دو برند در تعادل انطباق مطلوبیت</div>
+              </div>
+              <span class="eq-badge" id="scrollyStageBadge">گام ۱ از ۶</span>
+            </div>
+
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch swatch-1"></span> تنوع مؤثر <bdi dir="ltr">S_A(ρ_A⁰)</bdi></span>
+              <span class="legend-item"><span class="legend-swatch swatch-2"></span> خط جابه‌جاشده <bdi dir="ltr">S_A(ρ_A¹)</bdi></span>
+              <span class="legend-item"><span class="legend-swatch swatch-3"></span> تنوع مؤثر رقیب <bdi dir="ltr">S_B(ρ_B)</bdi></span>
+            </div>
+
+            <div class="svg-box" style="min-height: 340px;">
+              <svg id="scrollySvg" viewBox="0 0 540 340" aria-label="نمودار تعادل تنوع مؤثر نرم‌افزاری دو برند">
+                <!-- Grid & Axes -->
+                <line x1="65" y1="265" x2="485" y2="265" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="65" y1="45" x2="65" y2="265" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="485" y1="45" x2="485" y2="265" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="65" y1="45" x2="485" y2="45" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- Axis Labels -->
+                <text x="65" y="285" text-anchor="middle" class="svg-label" fill="var(--on-surface-variant)">s_A = 0</text>
+                <text x="65" y="301" text-anchor="middle" class="svg-label" fill="var(--data-3)">s_B = γn_p</text>
+                <text x="485" y="285" text-anchor="middle" class="svg-label" fill="var(--data-1)">s_A = γn_p</text>
+                <text x="485" y="301" text-anchor="middle" class="svg-label" fill="var(--on-surface-variant)">s_B = 0</text>
+                <text x="275" y="325" text-anchor="middle" class="svg-label-fa" fill="var(--on-surface)">تنوع اختصاصی برند A (از چپ به راست) و برند B (از راست به چپ)</text>
+
+                <text x="56" y="50" text-anchor="end" class="svg-label" fill="var(--on-surface)">γn_p</text>
+                <text x="56" y="268" text-anchor="end" class="svg-label" fill="var(--on-surface-variant)">0</text>
+
+                <!-- Intercept Markers -->
+                <text id="scRhoA0Lbl" x="56" y="200" text-anchor="end" class="svg-label" fill="var(--data-1)">ρ_A⁰γn_p</text>
+                <text id="scRhoA1Lbl" x="56" y="135" text-anchor="end" class="svg-label" fill="var(--data-2)" opacity="0">ρ_A¹γn_p</text>
+                <text id="scRhoBLbl" x="494" y="200" text-anchor="start" class="svg-label" fill="var(--data-3)">ρ_Bγn_p</text>
+
+                <!-- Projection dashed lines for E0 -->
+                <line id="scProjE0V" x1="275" y1="155" x2="275" y2="265" stroke="var(--data-1)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0"/>
+                <line id="scProjE0H" x1="65" y1="155" x2="275" y2="155" stroke="var(--data-1)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0"/>
+
+                <!-- Projection dashed lines for E1 -->
+                <line id="scProjE1V" x1="205" y1="115" x2="205" y2="265" stroke="var(--data-2)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0"/>
+                <line id="scProjE1H" x1="65" y1="115" x2="205" y2="115" stroke="var(--data-2)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0"/>
+
+                <!-- Main Lines -->
+                <line id="scLineSA0" class="svg-line" x1="65" y1="199" x2="485" y2="45" stroke="var(--data-1)" stroke-width="2.8" opacity="1"/>
+                <line id="scLineSB" class="svg-line" x1="65" y1="45" x2="485" y2="199" stroke="var(--data-3)" stroke-width="2.8" opacity="0"/>
+                <line id="scLineSA1" class="svg-line" x1="65" y1="122" x2="485" y2="45" stroke="var(--data-2)" stroke-width="2.8" stroke-dasharray="6 3" opacity="0"/>
+
+                <!-- Shift Arrow on left axis -->
+                <path id="scShiftArrow" d="M 80 192 L 80 128" stroke="var(--data-2)" stroke-width="2" fill="none" opacity="0"/>
+                <polygon id="scShiftHead" points="80,122 75,132 85,132" fill="var(--data-2)" opacity="0"/>
+
+                <!-- Horizontal Shift Arrow on s_A axis -->
+                <path id="scDeltaArrow" d="M 270 252 L 210 252" stroke="var(--data-4)" stroke-width="2" fill="none" opacity="0"/>
+                <polygon id="scDeltaHead" points="204,252 214,247 214,257" fill="var(--data-4)" opacity="0"/>
+                <text id="scDeltaTxt" x="240" y="244" text-anchor="middle" class="svg-label" fill="var(--data-4)" opacity="0">s_A↓  s_B↑</text>
+
+                <!-- Equilibrium Points -->
+                <circle id="scDotE0" class="svg-dot" cx="275" cy="122" r="6.5" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2" opacity="0"/>
+                <text id="scLblE0" x="285" y="114" class="svg-label" fill="var(--data-1)" opacity="0">E⁰</text>
+
+                <circle id="scDotE1" class="svg-dot" cx="205" cy="96" r="7" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="2" opacity="0"/>
+                <text id="scLblE1" x="205" y="82" text-anchor="middle" class="svg-label" fill="var(--tertiary)" opacity="0">E¹</text>
+
+                <!-- Axis Point Tags -->
+                <text id="scSa0Tag" x="275" y="280" text-anchor="middle" class="svg-label" fill="var(--data-1)" opacity="0">s_A⁰</text>
+                <text id="scSa1Tag" x="205" y="280" text-anchor="middle" class="svg-label" fill="var(--data-4)" opacity="0">s_A¹</text>
+                <text id="scS0Tag" x="56" y="126" text-anchor="end" class="svg-label" fill="var(--data-1)" opacity="0">S⁰</text>
+                <text id="scS1Tag" x="56" y="100" text-anchor="end" class="svg-label" fill="var(--tertiary)" opacity="0">S¹</text>
+              </svg>
+            </div>
+
+            <div class="chart-source">
+              <span id="scrollyCaption">با حرکت به سمت راست محور افقی، <bdi dir="ltr">s_A</bdi> افزایش و <bdi dir="ltr">s_B</bdi> کاهش می‌یابد.</span>
+              <span>منبع: جهانگرد، نمودار ۴-۲ (برگرفته از Figure 3.2 Oz Shy)</span>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+
+      <!-- Formal Equations (4-18, 4-19, 4-20) -->
+      <div class="grid-2" style="margin-top: var(--space-lg);">
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">شرط تعادل انطباق مطلوبیت و نسبت تنوع‌ها</span>
+            <span class="eq-badge">معادله ۴-۱۸</span>
+          </div>
+          <div class="math-box">
+            $$S_A = s_A + \rho_A s_B = s_B + \rho_B s_A = S_B \implies \frac{s_A}{s_B} = \frac{1 - \rho_A}{1 - \rho_B}$$
+          </div>
+          <p class="math-note">
+            کاربران زمانی بین دو برند بی‌تفاوت‌اند که تنوع مؤثر یکسانی (<bdi dir="ltr">S_A = S_B</bdi>) دریافت کنند. برند با سازگاری بالاتر (<bdi dir="ltr">\rho_A &gt; \rho_B</bdi>)، سهم کمتری از برنامه‌های اختصاصی (<bdi dir="ltr">s_A &lt; s_B</bdi>) خواهد داشت.
+          </p>
+        </div>
+
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">تعادل اشتغال کامل برنامه‌نویسان</span>
+            <span class="eq-badge">معادله ۴-۱۹</span>
+          </div>
+          <div class="math-box">
+            $$s_A = \frac{\gamma n_p (1 - \rho_A)}{2 - \rho_A - \rho_B}, \qquad s_B = \frac{\gamma n_p (1 - \rho_B)}{2 - \rho_A - \rho_B}$$
+          </div>
+          <p class="math-note">
+            با جایگذاری قید اشتغال کامل <bdi dir="ltr">s_A + s_B = \gamma n_p</bdi> (که <bdi dir="ltr">n_p</bdi> تعداد برنامه‌نویسان و <bdi dir="ltr">\gamma</bdi> بهره‌وری هر برنامه‌نویس است)، تنوع اختصاصی هر برند به صورت صریح به دست می‌آید.
+          </p>
+        </div>
+      </div>
+
+      <div class="math-card" style="margin-top: var(--space-md);">
+        <div class="math-card-head">
+          <span class="math-card-title">فرمول‌های خطی تنوع مؤثر نرم‌افزاری</span>
+          <span class="eq-badge">معادله ۴-۲۰</span>
+        </div>
+        <div class="math-box">
+          $$S_A(\rho_A) = \rho_A \gamma n_p + (1 - \rho_A) s_A, \qquad S_B(\rho_B) = \rho_B \gamma n_p + (1 - \rho_B) s_B$$
+        </div>
+        <p class="math-note">
+          در نقطه <bdi dir="ltr">s_A = 0</bdi> ارتفاع خط <bdi dir="ltr">S_A</bdi> برابر <bdi dir="ltr">\rho_A \gamma n_p</bdi> است و در <bdi dir="ltr">s_A = \gamma n_p</bdi> به مقدار سقف <bdi dir="ltr">\gamma n_p</bdi> می‌رسد. در نتیجه افزایش <bdi dir="ltr">\rho_A</bdi> خط <bdi dir="ltr">S_A</bdi> را حول انتهای سمت راست به سمت بالا می‌چرخاند.
+        </p>
+      </div>
+
+      <!-- Theorem 3.7 Collapsible Proof -->
+      <details class="proof-box">
+        <summary>
+          <span>قضیه ۳.۷ (پارادوکس سازگاری جزئی): چرا افزایش یک‌طرفه <bdi dir="ltr">\rho_A</bdi> باعث کاهش <bdi dir="ltr">s_A</bdi> و افزایش <bdi dir="ltr">s_B</bdi> می‌شود؟</span>
+          <span class="eq-badge">مشاهده اثبات جبری</span>
+        </summary>
+        <p>
+          برای یافتن جهت تغییرات تعادلی، از معادله ۴-۱۹ نسبت به <bdi dir="ltr">\rho_A</bdi> مشتق جزئی می‌گیریم (با فرض <bdi dir="ltr">\rho_A, \rho_B &lt; 1</bdi>):
+        </p>
+        <div class="math-box" style="margin: var(--space-sm) 0;">
+          $$\frac{\partial s_A}{\partial \rho_A} = -\frac{\gamma n_p (1 - \rho_B)}{(2 - \rho_A - \rho_B)^2} < 0, \qquad \frac{\partial s_B}{\partial \rho_A} = +\frac{\gamma n_p (1 - \rho_B)}{(2 - \rho_A - \rho_B)^2} > 0$$
+        </div>
+        <p>
+          هم‌زمان، تنوع مؤثر تعادلی مشترک <bdi dir="ltr">S^* = \gamma n_p \frac{1 - \rho_A \rho_B}{2 - \rho_A - \rho_B}</bdi> با افزایش <bdi dir="ltr">\rho_A</bdi> رشد می‌کند (<bdi dir="ltr">\frac{\partial S^*}{\partial \rho_A} = \frac{\gamma n_p (1-\rho_B)^2}{(2-\rho_A-\rho_B)^2} &gt; 0</bdi>). منطق اقتصادی آن روشن است: وقتی <bdi dir="ltr">A</bdi> برنامه‌های <bdi dir="ltr">B</bdi> را پشتیبانی می‌کند، نوشتن برنامه برای <bdi dir="ltr">B</bdi> به برنامه‌نویسان دسترسی دوگانه می‌دهد و بازده بهتری دارد؛ بنابراین برنامه‌نویسان به سمت <bdi dir="ltr">B</bdi> مهاجرت می‌کنند تا دوباره تعادل <bdi dir="ltr">S_A = S_B</bdi> برقرار شود.
+        </p>
+      </details>
+
+      <!-- Interactive Lab: Figure 4-2 -->
+      <div class="lab-panel" id="brandLab">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="dossier-pill">آزمایشگاه تعاملی ۱</span>
+            <span class="dossier-meta">شبیه‌ساز پویای نمودار ۴-۲ (تعیین تنوع برند و جابه‌جایی تعادل)</span>
+          </div>
+          <span class="dossier-code">LIVE SIMULATOR // EQ 4-18..20</span>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="سناریوهای آماده نمودار ۴-۲">
+          <button type="button" class="btn is-active" id="presetBook" onclick="applyBrandPreset('book')">سناریوی کتاب (افزایش یک‌طرفه <bdi dir="ltr">ρ_A</bdi>)</button>
+          <button type="button" class="btn" id="presetSym" onclick="applyBrandPreset('symmetric')">شروع متقارن (<bdi dir="ltr">ρ_A⁰ = ρ_B = 0.25</bdi>)</button>
+          <button type="button" class="btn" id="presetHighB" onclick="applyBrandPreset('highB')">سازگاری برتر رقیب (<bdi dir="ltr">ρ_B = 0.70</bdi>)</button>
+          <button type="button" class="btn" id="presetNearFull" onclick="applyBrandPreset('nearFull')">نزدیک به سازگاری کامل</button>
+        </div>
+
+        <div class="lab-grid">
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderRhoA0">سازگاری اولیه برند <bdi dir="ltr">A</bdi> (<bdi dir="ltr">ρ_A⁰</bdi>)</label>
+                <span class="control-val" id="valRhoA0">0.30</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sliderRhoA0" min="0" max="0.90" step="0.05" value="0.30" oninput="syncRhoA0Slider(this.value)">
+                <input type="number" class="num-input" id="numRhoA0" min="0" max="0.90" step="0.05" value="0.30" aria-label="مقدار عددی سازگاری اولیه A" oninput="syncRhoA0Num(this.value)">
+              </div>
+              <div class="control-hint">نسبتی از برنامه‌های برند <bdi dir="ltr">B</bdi> که در حالت پایه روی <bdi dir="ltr">A</bdi> اجرا می‌شوند.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderRhoA1">سازگاری جدید برند <bdi dir="ltr">A</bdi> (<bdi dir="ltr">ρ_A¹</bdi>)</label>
+                <span class="control-val" id="valRhoA1">0.65</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sliderRhoA1" min="0" max="0.95" step="0.05" value="0.65" oninput="syncRhoA1Slider(this.value)">
+                <input type="number" class="num-input" id="numRhoA1" min="0" max="0.95" step="0.05" value="0.65" aria-label="مقدار عددی سازگاری جدید A" oninput="syncRhoA1Num(this.value)">
+              </div>
+              <div class="control-hint">شوک سازگاری یک‌طرفه که منحنی <bdi dir="ltr">S_A</bdi> را جابه‌جا و تعادل را به <bdi dir="ltr">E¹</bdi> منتقل می‌کند.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderRhoB">سازگاری ثابت برند رقیب <bdi dir="ltr">B</bdi> (<bdi dir="ltr">ρ_B</bdi>)</label>
+                <span class="control-val" id="valRhoB">0.30</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sliderRhoB" min="0" max="0.90" step="0.05" value="0.30" oninput="syncRhoBSlider(this.value)">
+                <input type="number" class="num-input" id="numRhoB" min="0" max="0.90" step="0.05" value="0.30" aria-label="مقدار عددی سازگاری رقیب B" oninput="syncRhoBNum(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderGammaNp">ظرفیت کل برنامه‌نویسان (<bdi dir="ltr">γn_p</bdi>)</label>
+                <span class="control-val" id="valGammaNp">100</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sliderGammaNp" min="40" max="200" step="10" value="100" oninput="syncGammaSlider(this.value)">
+                <input type="number" class="num-input" id="numGammaNp" min="40" max="200" step="10" value="100" aria-label="مقدار عددی ظرفیت برنامه‌نویسان" oninput="syncGammaNum(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-shell">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title">نمودار زنده ۴-۲: جابه‌جایی تعادل از <bdi dir="ltr">E⁰</bdi> به <bdi dir="ltr">E¹</bdi></div>
+                  <div class="chart-sub">محور افقی: توزیع <bdi dir="ltr">s_A</bdi> و <bdi dir="ltr">s_B = γn_p - s_A</bdi></div>
+                </div>
+              </div>
+              <div class="svg-box" style="min-height: 310px;">
+                <svg id="brandLabSvg" viewBox="0 0 540 315" aria-label="نمودار تعاملی جابه‌جایی تعادل تنوع برند">
+                  <line x1="62" y1="245" x2="482" y2="245" stroke="var(--outline)" stroke-width="1.5"/>
+                  <line x1="62" y1="35" x2="62" y2="245" stroke="var(--outline)" stroke-width="1.5"/>
+                  <line x1="482" y1="35" x2="482" y2="245" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <line x1="62" y1="35" x2="482" y2="35" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+                  <text x="54" y="40" text-anchor="end" class="svg-label" fill="var(--on-surface)" id="labMaxY">100</text>
+                  <text x="54" y="248" text-anchor="end" class="svg-label" fill="var(--on-surface-variant)">0</text>
+                  <text x="62" y="264" text-anchor="middle" class="svg-label" fill="var(--on-surface-variant)">s_A=0</text>
+                  <text x="482" y="264" text-anchor="middle" class="svg-label" fill="var(--on-surface-variant)" id="labMaxX">s_A=100</text>
+
+                  <!-- Projections -->
+                  <line id="labProjE0V" x1="272" y1="120" x2="272" y2="245" stroke="var(--data-1)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <line id="labProjE0H" x1="62" y1="120" x2="272" y2="120" stroke="var(--data-1)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <line id="labProjE1V" x1="200" y1="90" x2="200" y2="245" stroke="var(--data-2)" stroke-width="1.3" stroke-dasharray="4 3"/>
+                  <line id="labProjE1H" x1="62" y1="90" x2="200" y2="90" stroke="var(--data-2)" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+                  <!-- Curves -->
+                  <line id="labLineSA0" class="svg-line" x1="62" y1="182" x2="482" y2="35" stroke="var(--data-1)" stroke-width="2.5"/>
+                  <line id="labLineSB" class="svg-line" x1="62" y1="35" x2="482" y2="182" stroke="var(--data-3)" stroke-width="2.5"/>
+                  <line id="labLineSA1" class="svg-line" x1="62" y1="108" x2="482" y2="35" stroke="var(--data-2)" stroke-width="2.8" stroke-dasharray="6 3"/>
+
+                  <!-- Equilibrium Points -->
+                  <circle id="labDotE0" cx="272" cy="120" r="6" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text id="labTxtE0" x="280" y="112" class="svg-label" fill="var(--data-1)">E⁰</text>
+
+                  <circle id="labDotE1" cx="200" cy="90" r="6.5" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text id="labTxtE1" x="200" y="76" text-anchor="middle" class="svg-label" fill="var(--tertiary)">E¹</text>
+
+                  <!-- Intercepts -->
+                  <text id="labTxtIntA0" x="54" y="182" text-anchor="end" class="svg-label" fill="var(--data-1)">30</text>
+                  <text id="labTxtIntA1" x="54" y="108" text-anchor="end" class="svg-label" fill="var(--tertiary)">65</text>
+                  <text id="labTxtIntB" x="490" y="182" text-anchor="start" class="svg-label" fill="var(--data-3)">30</text>
+
+                  <!-- X-axis ticks -->
+                  <text id="labSa0Tick" x="272" y="282" text-anchor="middle" class="svg-label" fill="var(--data-1)">s_A⁰</text>
+                  <text id="labSa1Tick" x="200" y="298" text-anchor="middle" class="svg-label" fill="var(--data-4)">s_A¹</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-tile">
+                <div class="kpi-label">تنوع اختصاصی <bdi dir="ltr">s_A¹</bdi></div>
+                <div class="kpi-value" id="kpiSa1">33.3</div>
+                <div class="kpi-delta" id="kpiSaDelta">تغییر: -16.7</div>
+              </div>
+              <div class="kpi-tile is-pine">
+                <div class="kpi-label">تنوع اختصاصی رقیب <bdi dir="ltr">s_B¹</bdi></div>
+                <div class="kpi-value" id="kpiSb1">66.7</div>
+                <div class="kpi-delta" id="kpiSbDelta">تغییر: +16.7</div>
+              </div>
+              <div class="kpi-tile is-gold">
+                <div class="kpi-label">تنوع مؤثر تعادلی <bdi dir="ltr">S¹</bdi></div>
+                <div class="kpi-value" id="kpiS1">76.7</div>
+                <div class="kpi-delta" id="kpiSDelta">تغییر: +11.7</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">نسبت تعادلی <bdi dir="ltr">s_A¹ / s_B¹</bdi></div>
+                <div class="kpi-value" id="kpiRatio">0.50</div>
+                <div class="kpi-delta delta-neutral" id="kpiRatio0">قبلی: 1.00</div>
+              </div>
+            </div>
+
+            <div class="status-banner" id="brandSummaryBanner">
+              با افزایش <bdi dir="ltr">ρ_A</bdi> از <bdi dir="ltr">0.30</bdi> به <bdi dir="ltr">0.65</bdi>، تنوع اختصاصی برند <bdi dir="ltr">A</bdi> کاهش می‌یابد و برنامه‌نویسان به سمت برند <bdi dir="ltr">B</bdi> حرکت می‌کنند، اما تنوع مؤثر کل کاربران هر دو برند افزایش می‌یابد.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 2: PIRACY ═══════════════════════════════════════════════ -->
+    <section id="sec-piracy" class="chapter-section scene">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۲</span>
+          <span class="dossier-meta">بخش ۴-۶ کتاب اقتصاد دیجیتال جهانگرد · بخش ۳.۵ کتاب Oz Shy</span>
+        </div>
+        <span class="dossier-code">MODEL 3.5 // PROPOSITION 3.9</span>
+      </div>
+
+      <h2 class="section-heading">چه زمانی چشم‌پوشی از کپی‌برداری غیرمجاز به سود تولیدکننده است؟</h2>
+      <p class="section-deck">
+        کپی‌برداری غیرمجاز نرم‌افزار (Piracy) دو نیروی متضاد در بازار ایجاد می‌کند: فروش مستقیم را کم می‌کند، اما با دو برابر کردن پایه نصب‌شده (<bdi dir="ltr">q = 2η</bdi>) ارزش شبکه‌ای محصول را برای خریداران قانونی بالا می‌برد.
+      </p>
+
+      <div class="grid-2" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-pill">اثر منفی مستقیم</span>
+            <span class="dossier-code">SALES EROSION</span>
+          </div>
+          <h3>از دست رفتن مشتریان مستقل (<bdi dir="ltr">Type I</bdi>)</h3>
+          <p>
+            کاربران مستقل (<bdi dir="ltr">Type I</bdi> با جمعیت <bdi dir="ltr">η</bdi>) به پشتیبانی فنی نیاز ندارند. اگر نرم‌افزار بدون قفل عرضه شود، این گروه به جای خرید قانونی با قیمت <bdi dir="ltr">p</bdi>، نسخه رایگان را کپی می‌کنند و پرداخت آن‌ها صفر می‌شود.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-pill">اثر مثبت شبکه‌ای</span>
+            <span class="dossier-code">NETWORK EXPANSION</span>
+          </div>
+          <h3>افزایش ارزش برای کاربران سازمانی (<bdi dir="ltr">Type O</bdi>)</h3>
+          <p>
+            کاربران نوع <bdi dir="ltr">O</bdi> (جمعیت <bdi dir="ltr">η</bdi>) برای پشتیبانی فنی و اسناد رسمی ارزش <bdi dir="ltr">σ</bdi> قائل‌اند. حضور کپی‌کاران باعث می‌شود پایه نصب‌شده کل شبکه دو برابر شود (<bdi dir="ltr">q = 2η</bdi>) و تولیدکننده قیمت بسیار بالاتری از <bdi dir="ltr">Type O</bdi> مطالبه کند.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">مطلوبیت دو گروه کاربر و سود بدون قفل‌گذاری</span>
+            <span class="eq-badge">مدل ۳.۵</span>
+          </div>
+          <div class="math-box">
+            $$U_O = \begin{cases} (1+\sigma)q - p & \text{خرید قانونی} \\ q & \text{کپی غیرمجاز} \end{cases} \implies p^n = \sigma q = 2\sigma\eta$$
+          </div>
+          <p class="math-note">
+            با استفاده رایگان <bdi dir="ltr">η</bdi> کاربر مستقل (<bdi dir="ltr">Type I</bdi>) و خرید <bdi dir="ltr">η</bdi> کاربر سازمانی (<bdi dir="ltr">Type O</bdi>)، شبکه به اندازه <bdi dir="ltr">q = 2η</bdi> گسترش می‌یابد و حداکثر قیمت قابل دریافت برای جلوگیری از کپیِ گروه <bdi dir="ltr">O</bdi> برابر <bdi dir="ltr">2ση</bdi> است.
+          </p>
+        </div>
+
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">قضیه ۳.۹: شرط برتری استراتژی عدم قفل‌گذاری</span>
+            <span class="eq-badge">قضیه ۳.۹</span>
+          </div>
+          <div class="math-box">
+            $$\pi^n = \eta \cdot p^n = 2\sigma\eta^2 \quad \text{vs} \quad \pi^p = \max\{4\eta^2, (1+\sigma)\eta^2\}$$
+            $$\pi^n \ge \pi^p \iff \sigma \ge 2$$
+          </div>
+          <p class="math-note">
+            در حالت قفل‌گذاری، اگر شرکت به هر دو گروه بفروشد باید قیمت را در سطح گروه مستقل (<bdi dir="ltr">p = 2η</bdi>) نگه دارد و سودش <bdi dir="ltr">4η²</bdi> می‌شود. بنابراین هرگاه ارزش پشتیبانی به اندازه کافی بزرگ (<bdi dir="ltr">σ ≥ 2</bdi>) باشد، چشم‌پوشی از کپی سودآورتر است.
+          </p>
+        </div>
+      </div>
+
+      <!-- Piracy Interactive Simulator -->
+      <div class="lab-panel">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="dossier-pill">آزمایشگاه تعاملی ۲</span>
+            <span class="dossier-meta">شبیه‌ساز سودآوری قفل‌گذاری (<bdi dir="ltr">π^p</bdi>) در برابر چشم‌پوشی از کپی (<bdi dir="ltr">π^n</bdi>)</span>
+          </div>
+          <span class="dossier-code">PROPOSITION 3.9 // THRESHOLD σ = 2</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderSigma">ارزش پشتیبانی فنی (<bdi dir="ltr">σ</bdi>)</label>
+                <span class="control-val" id="valSigma">2.50</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sliderSigma" min="0.50" max="4.50" step="0.10" value="2.50" oninput="syncSigmaSlider(this.value)">
+                <input type="number" class="num-input" id="numSigma" min="0.50" max="4.50" step="0.10" value="2.50" aria-label="مقدار عددی ارزش پشتیبانی" oninput="syncSigmaNum(this.value)">
+              </div>
+              <div class="control-hint">آستانه بحرانی در <bdi dir="ltr">σ = 2.00</bdi> قرار دارد.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderEta">جمعیت هر گروه کاربر (<bdi dir="ltr">η</bdi>)</label>
+                <span class="control-val" id="valEta">5</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sliderEta" min="1" max="10" step="1" value="5" oninput="syncEtaSlider(this.value)">
+                <input type="number" class="num-input" id="numEta" min="1" max="10" step="1" value="5" aria-label="مقدار عددی جمعیت هر گروه" oninput="syncEtaNum(this.value)">
+              </div>
+              <div class="control-hint">جمعیت کل بازار بالقوه برابر <bdi dir="ltr">2η</bdi> است.</div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-tile is-pine">
+                <div class="kpi-label">سود بدون قفل (<bdi dir="ltr">π^n = 2ση²</bdi>)</div>
+                <div class="kpi-value" id="kpiPiN">125.0</div>
+                <div class="kpi-delta" id="kpiPriceN">قیمت: 25.0 | شبکه: 10</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">سود با قفل‌گذاری (<bdi dir="ltr">π^p</bdi>)</div>
+                <div class="kpi-value" id="kpiPiP">100.0</div>
+                <div class="kpi-delta" id="kpiPriceP">قیمت: 10.0 | خریدار: 10</div>
+              </div>
+            </div>
+
+            <div class="status-banner is-pine" id="piracyVerdict">
+              چون <bdi dir="ltr">σ = 2.50 ≥ 2</bdi> است، اثر مثبت شبکه بر افت فروش مستقیم غلبه می‌کند. استراتژی بهینه <strong>عدم قفل‌گذاری</strong> است و سود <bdi dir="ltr">25.0</bdi> واحد بیشتر خواهد بود.
+            </div>
+          </div>
+
+          <div class="chart-shell">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">مقایسه تابع سود در برابر ارزش پشتیبانی (<bdi dir="ltr">σ</bdi>)</div>
+                <div class="chart-sub">نقطه تقاطع در <bdi dir="ltr">σ = 2</bdi> مرز تغییر استراتژی است</div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch swatch-3"></span> عدم قفل‌گذاری (<bdi dir="ltr">π^n = 2ση²</bdi>)</span>
+              <span class="legend-item"><span class="legend-swatch swatch-1"></span> قفل‌گذاری (<bdi dir="ltr">π^p</bdi>)</span>
+            </div>
+            <div class="svg-box" style="min-height: 290px;">
+              <svg id="piracySvg" viewBox="0 0 520 290" aria-label="نمودار مقایسه سود با قفل‌گذاری و بدون قفل‌گذاری">
+                <!-- Axes -->
+                <line x1="60" y1="240" x2="480" y2="240" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="60" y1="30" x2="60" y2="240" stroke="var(--outline)" stroke-width="1.5"/>
+
+                <!-- Threshold vertical line at sigma = 2 -->
+                <line x1="217.5" y1="30" x2="217.5" y2="240" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <text x="217.5" y="22" text-anchor="middle" class="svg-label" fill="var(--tertiary)">آستانه σ = 2</text>
+
+                <!-- X ticks (0.5 to 4.5) -->
+                <text x="60" y="258" text-anchor="middle" class="svg-label" fill="var(--on-surface-variant)">0.5</text>
+                <text x="165" y="258" text-anchor="middle" class="svg-label" fill="var(--on-surface-variant)">1.5</text>
+                <text x="217.5" y="258" text-anchor="middle" class="svg-label" fill="var(--tertiary)">2.0</text>
+                <text x="322.5" y="258" text-anchor="middle" class="svg-label" fill="var(--on-surface-variant)">3.0</text>
+                <text x="480" y="258" text-anchor="middle" class="svg-label" fill="var(--on-surface-variant)">4.5</text>
+                <text x="270" y="278" text-anchor="middle" class="svg-label-fa" fill="var(--on-surface)">ارزش پشتیبانی (σ)</text>
+
+                <!-- Y labels -->
+                <text id="piracyMaxY" x="52" y="38" text-anchor="end" class="svg-label" fill="var(--on-surface)">225</text>
+                <text x="52" y="244" text-anchor="end" class="svg-label" fill="var(--on-surface-variant)">0</text>
+
+                <!-- Polyline / Paths -->
+                <polyline id="piracyLineP" fill="none" stroke="var(--data-1)" stroke-width="2.8" points=""/>
+                <polyline id="piracyLineN" fill="none" stroke="var(--data-3)" stroke-width="3" points=""/>
+
+                <!-- Current sigma marker -->
+                <line id="piracyCurLine" x1="270" y1="30" x2="270" y2="240" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <circle id="piracyDotP" cx="270" cy="140" r="5.5" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <circle id="piracyDotN" cx="270" cy="110" r="6" fill="var(--data-3)" stroke="var(--surface-container-low)" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 3: SHAREWARE & DAMAGED GOODS ══════════════════════════════ -->
+    <section id="sec-shareware" class="chapter-section scene">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۳</span>
+          <span class="dossier-meta">بخش ۴-۷ کتاب اقتصاد دیجیتال جهانگرد · بخش ۳.۶ کتاب Oz Shy</span>
+        </div>
+        <span class="dossier-code">MODEL 3.6 // PROPOSITION 3.12</span>
+      </div>
+
+      <h2 class="section-heading">نسخه Shareware: چگونه محدودسازی عمدی، سود انحصارگر را افزایش می‌دهد؟</h2>
+      <p class="section-deck">
+        به جای عرضه نسخه کامل در برابر کپی، تولیدکننده یک نسخه تقلیل‌یافته (Damaged Goods / Shareware) را به رایگان عرضه می‌کند تا ضمن حفظ اندازه شبکه، شکاف مطلوبیت با نسخه کامل را بزرگ‌تر کرده و قیمت نسخه تجاری را بالاتر ببرد.
+      </p>
+
+      <div class="grid-2" style="margin-bottom: var(--space-lg);">
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">شرط سازگاری انگیزشی (Incentive Compatibility)</span>
+            <span class="eq-badge">تفکیک بازار</span>
+          </div>
+          <div class="math-box">
+            $$(1+\sigma)q - p_F \ge (1-\theta)q \implies p_F = 2\eta(\sigma + \theta)$$
+          </div>
+          <p class="math-note">
+            با حذف بخشی از قابلیت‌ها به میزان <bdi dir="ltr">θ ∈ (0, 1)</bdi> در نسخه Shareware رایگان، کاربران مستقل (<bdi dir="ltr">Type I</bdi>) همچنان در شبکه می‌مانند (<bdi dir="ltr">q = 2η</bdi>)، اما گزینه رایگانِ کاربران <bdi dir="ltr">Type O</bdi> ضعیف‌تر می‌شود و قیمت نسخه کامل به <bdi dir="ltr">2η(σ+θ)</bdi> افزایش می‌یابد.
+          </p>
+        </div>
+
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">قضیه ۳.۱۲: شرط سودآوری نسخه Shareware</span>
+            <span class="eq-badge">قضیه ۳.۱۲</span>
+          </div>
+          <div class="math-box">
+            $$\pi^{sh} = \eta p_F - \phi_r = 2\sigma\eta^2 + 2\eta^2\theta - \phi_r > \pi^n \iff \phi_r < 2\eta^2\theta$$
+          </div>
+          <p class="math-note">
+            اگر هزینه ثابت طراحی و دستکاری برای ساخت نسخه تقلیل‌یافته (<bdi dir="ltr">\phi_r</bdi>) کمتر از درآمد اضافیِ تفکیک قیمتی (<bdi dir="ltr">2\eta^2\theta</bdi>) باشد، استراتژی Shareware سودآورتر از عدم قفل‌گذاری خواهد بود.
+          </p>
+        </div>
+      </div>
+
+      <!-- Shareware Interactive Simulator -->
+      <div class="lab-panel">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="dossier-pill">آزمایشگاه تعاملی ۳</span>
+            <span class="dossier-meta">تحلیل هزینه دستکاری (<bdi dir="ltr">φ_r</bdi>) در برابر رانت تفکیکی Shareware (<bdi dir="ltr">2η²θ</bdi>)</span>
+          </div>
+          <span class="dossier-code">PROPOSITION 3.12 // φ_r &lt; 2η²θ</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderTheta">شدت محدودسازی نسخه Shareware (<bdi dir="ltr">θ</bdi>)</label>
+                <span class="control-val" id="valTheta">0.45</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sliderTheta" min="0.05" max="0.90" step="0.05" value="0.45" oninput="syncThetaSlider(this.value)">
+                <input type="number" class="num-input" id="numTheta" min="0.05" max="0.90" step="0.05" value="0.45" aria-label="مقدار عددی شدت محدودسازی" oninput="syncThetaNum(this.value)">
+              </div>
+              <div class="control-hint">هرچه <bdi dir="ltr">θ</bdi> بزرگ‌تر باشد، قابلیت‌های کمتری در نسخه رایگان باقی می‌ماند.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderPhi">هزینه ثابت دستکاری نسخه رایگان (<bdi dir="ltr">φ_r</bdi>)</label>
+                <span class="control-val" id="valPhi">15</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sliderPhi" min="0" max="60" step="1" value="15" oninput="syncPhiSlider(this.value)">
+                <input type="number" class="num-input" id="numPhi" min="0" max="60" step="1" value="15" aria-label="مقدار عددی هزینه دستکاری" oninput="syncPhiNum(this.value)">
+              </div>
+              <div class="control-hint">هزینه مهندسی برای جدا کردن نسخه محدود از نسخه کامل.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderShSigma">ارزش پشتیبانی (<bdi dir="ltr">σ</bdi>) در این بازار (<bdi dir="ltr">η = 5</bdi>)</label>
+                <span class="control-val" id="valShSigma">2.20</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sliderShSigma" min="0.50" max="4.00" step="0.10" value="2.20" oninput="syncShSigmaSlider(this.value)">
+                <input type="number" class="num-input" id="numShSigma" min="0.50" max="4.00" step="0.10" value="2.20" aria-label="مقدار عددی ارزش پشتیبانی Shareware" oninput="syncShSigmaNum(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="figure-card">
+              <div class="chart-title">مقایسه هزینه دستکاری با سقف مجاز قضیه ۳.۱۲</div>
+              <div class="chart-sub" id="shThresholdSub">سقف مجاز هزینه: <bdi dir="ltr">2η²θ = 22.5</bdi></div>
+
+              <div style="margin-top: var(--space-md);">
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600;">
+                  <span>هزینه دستکاری (<bdi dir="ltr">φ_r</bdi>)</span>
+                  <span class="mono" id="shPhiLabel">15.0</span>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="shPhiBar" style="width: 30%; background: var(--data-4);"></div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; margin-top: var(--space-sm);">
+                  <span>درآمد اضافی Shareware (<bdi dir="ltr">2η²θ</bdi>)</span>
+                  <span class="mono" id="shCapLabel">22.5</span>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="shCapBar" style="width: 45%; background: var(--data-3);"></div>
+                </div>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-tile is-gold">
+                  <div class="kpi-label">قیمت نسخه کامل (<bdi dir="ltr">p_F</bdi>)</div>
+                  <div class="kpi-value" id="kpiPf">26.5</div>
+                  <div class="kpi-delta delta-neutral">نسبت به <bdi dir="ltr">p^n = 22.0</bdi></div>
+                </div>
+                <div class="kpi-tile is-pine">
+                  <div class="kpi-label">سود Shareware (<bdi dir="ltr">π^sh</bdi>)</div>
+                  <div class="kpi-value" id="kpiPiSh">117.5</div>
+                  <div class="kpi-delta" id="kpiShGain">+7.5 نسبت به عدم قفل</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-label">سود بدون قفل (<bdi dir="ltr">π^n</bdi>)</div>
+                  <div class="kpi-value" id="kpiShPiN">110.0</div>
+                  <div class="kpi-delta delta-neutral">سود قفل‌گذاری: <bdi dir="ltr" id="kpiShPiP">100.0</bdi></div>
+                </div>
+              </div>
+
+              <div class="status-banner is-pine" id="sharewareVerdict">
+                شرط قضیه ۳.۱۲ برقرار است (<bdi dir="ltr">φ_r = 15.0 &lt; 22.5</bdi>): عرضه نسخه Shareware سود خالص را به <bdi dir="ltr">117.5</bdi> می‌رساند و برترین گزینه است.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 4: CLOUD COMPUTING & 5 KEY TAKEAWAYS ═════════════════════ -->
+    <section id="sec-cloud" class="chapter-section scene">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۴</span>
+          <span class="dossier-meta">بخش ۴-۸ کتاب اقتصاد دیجیتال جهانگرد · پایان فصل چهارم</span>
+        </div>
+        <span class="dossier-code">TRANSITION // ON-PREMISE TO CLOUD SAAS</span>
+      </div>
+
+      <h2 class="section-heading">آینده صنعت نرم‌افزار: چگونه رایانش ابری (SaaS) مسائل کلاسیک فصل را حل کرد؟</h2>
+      <p class="section-deck">
+        گذار از نرم‌افزارهای دیسک‌سخت (Shrink-wrapped) به نرم‌افزار به عنوان سرویس (SaaS) و زیرساخت ابری، بحران سازگاری سخت‌افزاری، دزدی فیزیکی کد و مدل‌های خشک قیمت‌گذاری را به صورت ساختاری دگرگون کرده است.
+      </p>
+
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>بُعد اقتصادی</th>
+              <th>دوران نرم‌افزار دیسک‌سخت (On-Premise)</th>
+              <th>دوران رایانش ابری و سرویس‌محور (Cloud / SaaS)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>سازگاری سخت‌افزار و سیستم‌عامل</strong></td>
+              <td>وابستگی شدید به برند سخت‌افزار/OS (<bdi dir="ltr">ρ_A, ρ_B &lt; 1</bdi>) و پیدایش پارادوکس کاهش تنوع اختصاصی در سازگاری یک‌طرفه.</td>
+              <td>اجرا روی سرور ابری و نمایش در مرورگر (OS-Agnostic)؛ حذف وابستگی به سخت‌افزار محلی و همگرایی <bdi dir="ltr">ρ_A, ρ_B → 1</bdi>.</td>
+            </tr>
+            <tr>
+              <td><strong>کپی‌برداری غیرمجاز (Piracy)</strong></td>
+              <td>تکثیر ارزان دیسک یا فایل اجرایی؛ ناگزیری تولیدکننده از قفل‌های پرهزینه یا چشم‌پوشی راهبردی برای حفظ شبکه (<bdi dir="ltr">σ ≥ 2</bdi>).</td>
+              <td>کد منبع و موتور پردازش در سمت سرور باقی می‌ماند؛ احراز هویت ابری کپی‌برداری فیزیکی را عملاً ناممکن می‌سازد.</td>
+            </tr>
+            <tr>
+              <td><strong>مدل قیمت‌گذاری و تفکیک بازار</strong></td>
+              <td>قیمت یکجا در نقطه فروش یا عرضه اجباری نسخه تقلیل‌یافته (Shareware) با هزینه دستکاری <bdi dir="ltr">φ_r</bdi>.</td>
+              <td>مدل پرداخت منعطف بر حسب مصرف (Pay-as-you-go)، اشتراک دوره‌ای و لایه‌های منعطف فریمیوم (Freemium) بدون نسخه آسیب‌دیده فیزیکی.</td>
+            </tr>
+            <tr>
+              <td><strong>پشتیبانی و به‌روزرسانی (<bdi dir="ltr">σ</bdi>)</strong></td>
+              <td>فروش مجزای پشتیبانی، مستندات و بسته‌های ارتقا برای کاربران سازمانی (<bdi dir="ltr">Type O</bdi>).</td>
+              <td>به‌روزرسانی پیوسته، امنیت، همگام‌سازی داده و پشتیبانی به طور ذاتی درون سرویس اشتراکی ادغام شده است.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5 Key Takeaways -->
+      <div style="margin-top: var(--space-2xl);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="dossier-pill">جمع‌بندی فصل</span>
+            <span class="dossier-meta">پنج نکته کلیدی اقتصاد صنعت نرم‌افزار (از تنوع برند تا ابر)</span>
+          </div>
+          <span class="dossier-code">5 KEY TAKEAWAYS</span>
+        </div>
+
+        <div class="takeaway-list">
+          <div class="takeaway-card">
+            <span class="index-num">01</span>
+            <div>
+              <h4>پارادوکس سازگاری یک‌طرفه</h4>
+              <p>در تعادل انطباق مطلوبیت، اگر یک پلتفرم سازگاری یک‌طرفه خود را بالا ببرد (<bdi dir="ltr">ρ_A ↑</bdi>)، تنوع برنامه‌های اختصاصی خودش کاهش (<bdi dir="ltr">s_A ↓</bdi>) و تنوع رقیب افزایش می‌یابد (<bdi dir="ltr">s_B ↑</bdi>)، اما تنوع مؤثر کل کاربران رشد می‌کند.</p>
+            </div>
+          </div>
+
+          <div class="takeaway-card">
+            <span class="index-num">02</span>
+            <div>
+              <h4>تضاد دو نیروی کپی غیرمجاز</h4>
+              <p>دزدی نرم‌افزاری هم‌زمان فروش مستقیم را از میان می‌برد و با دو برابر کردن اندازه شبکه (<bdi dir="ltr">q = 2η</bdi>) ارزش نرم‌افزار را برای کاربران قانونی بالا می‌برد.</p>
+            </div>
+          </div>
+
+          <div class="takeaway-card">
+            <span class="index-num">03</span>
+            <div>
+              <h4>چشم‌پوشی راهبردی در برابر قفل‌گذاری</h4>
+              <p>هنگامی که ارزش پشتیبانی فنی و خدمات قانونی برای کاربران سازمانی بالا باشد (<bdi dir="ltr">σ ≥ 2</bdi>)، عدم قفل‌گذاری سودی برابر <bdi dir="ltr">2ση²</bdi> به دست می‌دهد که از سود قفل‌گذاری بیشتر است.</p>
+            </div>
+          </div>
+
+          <div class="takeaway-card">
+            <span class="index-num">04</span>
+            <div>
+              <h4>منطق اقتصادی Shareware</h4>
+              <p>تقلیل عمدی نسخه رایگان تا زمانی که هزینه دستکاری کمتر از رانت تفکیکی باشد (<bdi dir="ltr">φ_r &lt; 2η²θ</bdi>)، شبکه را حفظ کرده و امکان دریافت قیمت بالاتر <bdi dir="ltr">2η(σ+θ)</bdi> را فراهم می‌کند.</p>
+            </div>
+          </div>
+
+          <div class="takeaway-card">
+            <span class="index-num">05</span>
+            <div>
+              <h4>انقلاب ساختاری رایانش ابری</h4>
+              <p>معماری SaaS و مدل پرداخت منعطف Pay-as-you-go با حذف اجرای محلی، هم‌زمان مشکل ناسازگاری سیستم‌عامل‌ها و کپی‌برداری غیرمجاز را در سطح فناوری حل کرده است.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>منابع علمی: فصل چهارم کتاب «اقتصاد دیجیتال» (تألیف دکتر جهانگرد، صفحه ۱۴۷ تا پایان فصل) و فصل سوم کتاب «اقتصاد صنایع شبکه‌ای» (Oz Shy)</span>
+      <span class="dossier-code">INTERACTIVE ECONOMIC EXPLAINER // FA-IR</span>
+    </footer>
+  </div>
+
+  <script>
+    // ═══ 1. SCROLLYTELLING STEPS & GRAPHIC ENGINE ═════════════════════════════
+    const STEPS = [
+      {
+        title: `توزیع برنامه‌نویسان و خط تنوع مؤثر برند A`,
+        body: `فرض کنید مجموع تنوع نرم‌افزارهای قابل تولید با اشتغال کامل برنامه‌نویسان برابر <bdi dir="ltr">γn_p</bdi> است. محور افقی سهم برند <bdi dir="ltr">A</bdi> (<bdi dir="ltr">s_A</bdi>) را از چپ به راست و سهم برند <bdi dir="ltr">B</bdi> (<bdi dir="ltr">s_B = γn_p - s_A</bdi>) را از راست به چپ می‌سنجد. خط صعودی <bdi dir="ltr">S_A(ρ_A⁰)</bdi> تنوع مؤثر کاربران <bdi dir="ltr">A</bdi> را نشان می‌دهد.`,
+        formula: `S_A(\\rho_A^0) = \\rho_A^0 \\gamma n_p + (1 - \\rho_A^0) s_A`,
+        sub: `گام ۱: تعریف محور اشتغال کامل و منحنی S_A`,
+        cap: `در s_A = 0 فقط نرم‌افزارهای B نوشته می‌شوند و کاربران A تنها به نسبت ρ_A⁰ به آن‌ها دسترسی دارند.`
+      },
+      {
+        title: `تلاقی منحنی رقیب و شکل‌گیری تعادل اولیه E⁰`,
+        body: `منحنی نزولی <bdi dir="ltr">S_B(ρ_B)</bdi> تنوع مؤثر کاربران <bdi dir="ltr">B</bdi> را نشان می‌دهد. در نقطه تلاقی <bdi dir="ltr">E⁰</bdi> شرط انطباق مطلوبیت (<bdi dir="ltr">S_A = S_B</bdi>) برقرار است و نسبت تنوع‌های اختصاصی دقیقاً برابر <bdi dir="ltr">(1-ρ_A⁰)/(1-ρ_B)</bdi> می‌شود.`,
+        formula: `\\frac{s_A^0}{s_B^0} = \\frac{1 - \\rho_A^0}{1 - \\rho_B}`,
+        sub: `گام ۲: تعادل اولیه E⁰ در تلاقی دو منحنی`,
+        cap: `در حالت متقارن ρ_A⁰ = ρ_B، نقطه‌ی E⁰ در وسط محور افقی (تنوع برابر) قرار می‌گیرد.`
+      },
+      {
+        title: `شوک سازگاری یک‌طرفه: افزایش ρ_A⁰ به ρ_A¹`,
+        body: `حالا برند <bdi dir="ltr">A</bdi> سازگاری خود با برنامه‌های <bdi dir="ltr">B</bdi> را به <bdi dir="ltr">ρ_A¹</bdi> افزایش می‌دهد، اما رقیب <bdi dir="ltr">B</bdi> سازگاری خود (<bdi dir="ltr">ρ_B</bdi>) را تغییر نمی‌دهد. عرض از مبدأ سمت چپ خط <bdi dir="ltr">S_A</bdi> بالا می‌رود و خط حول انتهای سمت راست به سمت بالا می‌چرخد.`,
+        formula: `\\rho_A^1 > \\rho_A^0 \\implies S_A(\\rho_A^1) \\text{ shifts up}`,
+        sub: `گام ۳: چرخش منحنی S_A حول نقطه (γn_p, γn_p)`,
+        cap: `اگر تمام برنامه‌نویسان برای A بنویسند (انتهای راست)، سازگاری با B بی‌اثر است؛ پس نقطه پایان ثابت می‌ماند.`
+      },
+      {
+        title: `انتقال تعادل به E¹ و پارادوکس قضیه ۳.۷`,
+        body: `با بالارفتن خط <bdi dir="ltr">S_A</bdi>، نقطه‌ی تقاطع جدید <bdi dir="ltr">E¹</bdi> به سمت چپ و بالا روی خط ثابت <bdi dir="ltr">S_B</bdi> می‌لغزد. شگفتی مدل اینجا است: تنوع اختصاصی خودِ برند <bdi dir="ltr">A</bdi> از <bdi dir="ltr">s_A⁰</bdi> به <bdi dir="ltr">s_A¹</bdi> کاهش می‌یابد و برنامه‌نویسان به برند رقیب <bdi dir="ltr">B</bdi> کوچ می‌کنند!`,
+        formula: `s_A^1 < s_A^0 \\quad \\text{و} \\quad s_B^1 > s_B^0`,
+        sub: `گام ۴: جابه‌جایی تعادل به E¹ (کاهش s_A و افزایش s_B)`,
+        cap: `چون برنامه‌های نوشته شده برای B هم روی B و هم با نرخ ρ_A¹ روی A اجرا می‌شوند، نوشتن برای B جذاب‌تر می‌شود.`
+      },
+      {
+        title: `رشد رفاه و افزایش تنوع مؤثر کل (S¹ > S⁰)`,
+        body: `هرچند برند <bdi dir="ltr">A</bdi> برنامه‌های اختصاصی کمتری دارد، اما به دلیل جهش سازگاری با <bdi dir="ltr">B</bdi>، تنوع مؤثر تعادلی هر دو گروه کاربر از <bdi dir="ltr">S⁰</bdi> به <bdi dir="ltr">S¹</bdi> صعود می‌کند. همه کاربران به سبد بزرگ‌تری از نرم‌افزار دسترسی دارند.`,
+        formula: `S^1 = \\gamma n_p \\frac{1 - \\rho_A^1 \\rho_B}{2 - \\rho_A^1 - \\rho_B} > S^0`,
+        sub: `گام ۵: برآیند مثبت برای کل مصرف‌کنندگان`,
+        cap: `ارتفاع نقطه E¹ از E⁰ بیشتر است؛ بنابراین سازگاری یک‌طرفه همیشه تنوع مؤثر تعادلی را بالا می‌برد.`
+      },
+      {
+        title: `آزمون حساسیت و کشف حالت‌های حدی`,
+        body: `اگر هر دو برند به سازگاری کامل (<bdi dir="ltr">ρ_A = ρ_B → 1</bdi>) نزدیک شوند، هر دو خط بر خط افقی سقف <bdi dir="ltr">γn_p</bdi> منطبق می‌شوند و دیگر اهمیتی ندارد برنامه برای کدام برند نوشته شود. در آزمایشگاه پایین می‌توانید این پارامترها را به صورت زنده تغییر دهید.`,
+        formula: `\\lim_{\\rho_A, \\rho_B \\to 1} S^* = \\gamma n_p`,
+        sub: `گام ۶: جمع‌بندی هندسی و آمادگی برای آزمایشگاه`,
+        cap: `در آزمایشگاه پایین، اسلایدرهای ρ_A⁰، ρ_A¹ و ρ_B را حرکت دهید تا تغییر نقطه E¹ را ببینید.`
+      }
+    ];
+
+    function setElAttr(id, attrs) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      Object.keys(attrs).forEach(function (k) {
+        el.setAttribute(k, attrs[k]);
+      });
+    }
+
+    function buildGraphic() {
+      // Base SVG structure is already mounted in the DOM for crisp initial render
+    }
+
+    function renderGraphic(i) {
+      const idx = Math.max(0, Math.min(STEPS.length - 1, i));
+      const s = STEPS[idx];
+
+      const badge = document.getElementById('scrollyStageBadge');
+      const sub = document.getElementById('scrollySub');
+      const cap = document.getElementById('scrollyCaption');
+      if (badge) badge.textContent = `گام ${idx + 1} از ${STEPS.length}`;
+      if (sub) sub.textContent = s.sub;
+      if (cap) cap.textContent = s.cap;
+
+      // Coordinates: X: 65..485 (width 420), Y: 265..45 (height 220)
+      // rhoA0 = 0.30 -> yA0 = 265 - 0.3*220 = 199
+      // rhoB  = 0.30 -> yB  = 265 - 0.3*220 = 199
+      // rhoA1 = 0.65 -> yA1 = 265 - 0.65*220 = 122
+      // E0 (sym 0.3/0.3): sA0 = 0.5 -> x=275, S0 = 0.65 -> y = 265 - 0.65*220 = 122
+      // Wait: calculate exact intersection of SA0(0.3) and SB(0.3):
+      // sA0/gnp = 0.7 / 1.4 = 0.5 -> x = 65 + 0.5*420 = 275, S0 = (1-0.09)/1.4 = 0.65 -> y = 265 - 0.65*220 = 122.
+      // E1 (rhoA1=0.65, rhoB=0.3):
+      // sA1/gnp = 0.35 / 1.05 = 1/3 -> x = 65 + 140 = 205, S1 = (1-0.195)/1.05 = 0.7667 -> y = 265 - 0.7667*220 = 96.3.
+
+      setElAttr('scLineSA0', { opacity: '1' });
+      setElAttr('scLineSB', { opacity: idx >= 1 ? '1' : '0' });
+      setElAttr('scRhoBLbl', { opacity: idx >= 1 ? '1' : '0' });
+
+      setElAttr('scDotE0', { cx: '275', cy: '122', opacity: idx >= 1 ? '1' : '0' });
+      setElAttr('scLblE0', { x: '286', y: '114', opacity: idx >= 1 ? '1' : '0' });
+      setElAttr('scProjE0V', { x1: '275', y1: '122', x2: '275', y2: '265', opacity: idx >= 1 ? '0.9' : '0' });
+      setElAttr('scProjE0H', { x1: '65', y1: '122', x2: '275', y2: '122', opacity: idx >= 1 ? '0.9' : '0' });
+      setElAttr('scSa0Tag', { x: '275', opacity: idx >= 1 ? '1' : '0' });
+      setElAttr('scS0Tag', { y: '126', opacity: idx >= 1 ? '1' : '0' });
+
+      setElAttr('scLineSA1', { opacity: idx >= 2 ? '1' : '0' });
+      setElAttr('scRhoA1Lbl', { opacity: idx >= 2 ? '1' : '0' });
+      setElAttr('scShiftArrow', { opacity: idx >= 2 ? '1' : '0' });
+      setElAttr('scShiftHead', { opacity: idx >= 2 ? '1' : '0' });
+
+      setElAttr('scDotE1', { cx: '205', cy: '96.3', opacity: idx >= 3 ? '1' : '0' });
+      setElAttr('scLblE1', { x: '205', y: '82', opacity: idx >= 3 ? '1' : '0' });
+      setElAttr('scProjE1V', { x1: '205', y1: '96.3', x2: '205', y2: '265', opacity: idx >= 3 ? '0.95' : '0' });
+      setElAttr('scSa1Tag', { x: '205', opacity: idx >= 3 ? '1' : '0' });
+      setElAttr('scDeltaArrow', { opacity: idx >= 3 ? '1' : '0' });
+      setElAttr('scDeltaHead', { opacity: idx >= 3 ? '1' : '0' });
+      setElAttr('scDeltaTxt', { opacity: idx >= 3 ? '1' : '0' });
+
+      setElAttr('scProjE1H', { x1: '65', y1: '96.3', x2: '205', y2: '96.3', opacity: idx >= 4 ? '0.95' : '0' });
+      setElAttr('scS1Tag', { y: '100', opacity: idx >= 4 ? '1' : '0' });
+
+      if (idx === 5) {
+        setElAttr('scLineSA1', { y1: '62' });
+        setElAttr('scLineSB', { y2: '62' });
+        setElAttr('scDotE1', { cx: '275', cy: '53.5' });
+        setElAttr('scLblE1', { x: '275', y: '41' });
+        setElAttr('scProjE1V', { x1: '275', y1: '53.5', x2: '275', y2: '265' });
+        setElAttr('scProjE1H', { x1: '65', y1: '53.5', x2: '275', y2: '53.5' });
+      } else {
+        setElAttr('scLineSA1', { y1: '122' });
+        setElAttr('scLineSB', { y2: '199' });
+      }
+    }
+
+    // ═══ 2. BRAND VARIETY INTERACTIVE LAB ═════════════════════════════════════
+    function clampNum(v, min, max) {
+      const n = parseFloat(v);
+      if (isNaN(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function updateBrandLab() {
+      const sA0El = document.getElementById('sliderRhoA0');
+      const sA1El = document.getElementById('sliderRhoA1');
+      const sBEl = document.getElementById('sliderRhoB');
+      const sGEl = document.getElementById('sliderGammaNp');
+      if (!sA0El || !sA1El || !sBEl || !sGEl) return;
+
+      const rhoA0 = clampNum(sA0El.value, 0, 0.95);
+      const rhoA1 = clampNum(sA1El.value, 0, 0.95);
+      const rhoB  = clampNum(sBEl.value, 0, 0.95);
+      const gnp   = clampNum(sGEl.value, 40, 200);
+
+      const vA0 = document.getElementById('valRhoA0');
+      const vA1 = document.getElementById('valRhoA1');
+      const vB  = document.getElementById('valRhoB');
+      const vG  = document.getElementById('valGammaNp');
+      if (vA0) vA0.textContent = rhoA0.toFixed(2);
+      if (vA1) vA1.textContent = rhoA1.toFixed(2);
+      if (vB)  vB.textContent  = rhoB.toFixed(2);
+      if (vG)  vG.textContent  = gnp.toFixed(0);
+
+      // Equilibrium calculations (Eq 4-19 & 4-20)
+      const denom0 = Math.max(0.05, 2 - rhoA0 - rhoB);
+      const sA0 = gnp * (1 - rhoA0) / denom0;
+      const sB0 = gnp * (1 - rhoB) / denom0;
+      const S0  = rhoA0 * gnp + (1 - rhoA0) * sA0;
+
+      const denom1 = Math.max(0.05, 2 - rhoA1 - rhoB);
+      const sA1 = gnp * (1 - rhoA1) / denom1;
+      const sB1 = gnp * (1 - rhoB) / denom1;
+      const S1  = rhoA1 * gnp + (1 - rhoA1) * sA1;
+
+      const ratio0 = sB0 > 0.01 ? sA0 / sB0 : 0;
+      const ratio1 = sB1 > 0.01 ? sA1 / sB1 : 0;
+
+      // Update SVG coordinates (X: 62..482 -> w=420, Y: 245..35 -> h=210)
+      const x0 = 62, x1 = 482, w = 420;
+      const y0 = 245, y1 = 35, h = 210;
+
+      const yIntA0 = y0 - rhoA0 * h;
+      const yIntA1 = y0 - rhoA1 * h;
+      const yIntB  = y0 - rhoB * h;
+
+      const pxE0 = x0 + (sA0 / gnp) * w;
+      const pyE0 = y0 - (S0 / gnp) * h;
+
+      const pxE1 = x0 + (sA1 / gnp) * w;
+      const pyE1 = y0 - (S1 / gnp) * h;
+
+      const maxYEl = document.getElementById('labMaxY');
+      const maxXEl = document.getElementById('labMaxX');
+      if (maxYEl) maxYEl.textContent = gnp.toFixed(0);
+      if (maxXEl) maxXEl.textContent = `s_A=${gnp.toFixed(0)}`;
+
+      setElAttr('labLineSA0', { x1: x0, y1: yIntA0, x2: x1, y2: y1 });
+      setElAttr('labLineSA1', { x1: x0, y1: yIntA1, x2: x1, y2: y1 });
+      setElAttr('labLineSB',  { x1: x0, y1: y1, x2: x1, y2: yIntB });
+
+      setElAttr('labDotE0', { cx: pxE0, cy: pyE0 });
+      setElAttr('labTxtE0', { x: pxE0 + 10, y: pyE0 - 8 });
+      setElAttr('labProjE0V', { x1: pxE0, y1: pyE0, x2: pxE0, y2: y0 });
+      setElAttr('labProjE0H', { x1: x0, y1: pyE0, x2: pxE0, y2: pyE0 });
+
+      setElAttr('labDotE1', { cx: pxE1, cy: pyE1 });
+      setElAttr('labTxtE1', { x: pxE1, y: Math.max(22, pyE1 - 12) });
+      setElAttr('labProjE1V', { x1: pxE1, y1: pyE1, x2: pxE1, y2: y0 });
+      setElAttr('labProjE1H', { x1: x0, y1: pyE1, x2: pxE1, y2: pyE1 });
+
+      const intA0 = document.getElementById('labTxtIntA0');
+      const intA1 = document.getElementById('labTxtIntA1');
+      const intB  = document.getElementById('labTxtIntB');
+      if (intA0) { intA0.setAttribute('y', yIntA0 + 4); intA0.textContent = (rhoA0 * gnp).toFixed(0); }
+      if (intA1) { intA1.setAttribute('y', yIntA1 + 4); intA1.textContent = (rhoA1 * gnp).toFixed(0); }
+      if (intB)  { intB.setAttribute('y', yIntB + 4);   intB.textContent  = (rhoB * gnp).toFixed(0); }
+
+      const sa0Tick = document.getElementById('labSa0Tick');
+      const sa1Tick = document.getElementById('labSa1Tick');
+      if (sa0Tick) { sa0Tick.setAttribute('x', pxE0); sa0Tick.textContent = `s_A⁰=${sA0.toFixed(1)}`; }
+      if (sa1Tick) { sa1Tick.setAttribute('x', pxE1); sa1Tick.textContent = `s_A¹=${sA1.toFixed(1)}`; }
+
+      // KPIs
+      const dSa = sA1 - sA0;
+      const dSb = sB1 - sB0;
+      const dS  = S1 - S0;
+
+      const kSa1 = document.getElementById('kpiSa1');
+      const kSb1 = document.getElementById('kpiSb1');
+      const kS1  = document.getElementById('kpiS1');
+      const kRatio = document.getElementById('kpiRatio');
+      const kRatio0 = document.getElementById('kpiRatio0');
+      if (kSa1) kSa1.textContent = sA1.toFixed(1);
+      if (kSb1) kSb1.textContent = sB1.toFixed(1);
+      if (kS1)  kS1.textContent  = S1.toFixed(1);
+      if (kRatio) kRatio.textContent = ratio1.toFixed(2);
+      if (kRatio0) kRatio0.textContent = `قبلی: ${ratio0.toFixed(2)}`;
+
+      function setDelta(id, val) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const sign = val > 0.05 ? '+' : '';
+        el.textContent = `تغییر: ${sign}${val.toFixed(1)}`;
+        el.className = 'kpi-delta ' + (val > 0.05 ? 'delta-pos' : (val < -0.05 ? 'delta-neg' : 'delta-neutral'));
+      }
+      setDelta('kpiSaDelta', dSa);
+      setDelta('kpiSbDelta', dSb);
+      setDelta('kpiSDelta', dS);
+
+      const banner = document.getElementById('brandSummaryBanner');
+      if (banner) {
+        if (rhoA1 > rhoA0 + 0.01) {
+          banner.className = 'status-banner is-gold';
+          banner.innerHTML = `<strong>تحقق قضیه ۳.۷:</strong> با افزایش سازگاری برند <bdi dir="ltr">A</bdi> از <bdi dir="ltr">${rhoA0.toFixed(2)}</bdi> به <bdi dir="ltr">${rhoA1.toFixed(2)}</bdi>، تنوع اختصاصی خود برند <bdi dir="ltr">A</bdi> به میزان <bdi dir="ltr">${Math.abs(dSa).toFixed(1)}</bdi> واحد کاهش و تنوع اختصاصی رقیب (<bdi dir="ltr">s_B</bdi>) به همان اندازه افزایش یافت؛ در مقابل تنوع مؤثر کل کاربران به <bdi dir="ltr">${S1.toFixed(1)}</bdi> ارتقا یافت.`;
+        } else if (rhoA1 < rhoA0 - 0.01) {
+          banner.className = 'status-banner is-brick';
+          banner.innerHTML = `<strong>کاهش سازگاری <bdi dir="ltr">A</bdi>:</strong> کاهش <bdi dir="ltr">ρ_A</bdi> به <bdi dir="ltr">${rhoA1.toFixed(2)}</bdi> سهم برنامه‌های اختصاصی <bdi dir="ltr">A</bdi> را بالا می‌برد (<bdi dir="ltr">+${dSa.toFixed(1)}</bdi>) اما تنوع مؤثر کل بازار را به <bdi dir="ltr">${S1.toFixed(1)}</bdi> کاهش می‌دهد.`;
+        } else {
+          banner.className = 'status-banner';
+          banner.innerHTML = `در وضعیت برابر (<bdi dir="ltr">ρ_A¹ = ρ_A⁰</bdi>)، دو نقطه تعادل <bdi dir="ltr">E⁰</bdi> و <bdi dir="ltr">E¹</bdi> بر هم منطبق هستند. برای مشاهده پارادوکس سازگاری، مقدار <bdi dir="ltr">ρ_A¹</bdi> را افزایش دهید.`;
+        }
+      }
+    }
+
+    function syncRhoA0Slider(val) {
+      const el = document.getElementById('numRhoA0');
+      if (el) el.value = val;
+      updateBrandLab();
+    }
+    function syncRhoA0Num(val) {
+      const el = document.getElementById('sliderRhoA0');
+      if (el) el.value = clampNum(val, 0, 0.90);
+      updateBrandLab();
+    }
+    function syncRhoA1Slider(val) {
+      const el = document.getElementById('numRhoA1');
+      if (el) el.value = val;
+      updateBrandLab();
+    }
+    function syncRhoA1Num(val) {
+      const el = document.getElementById('sliderRhoA1');
+      if (el) el.value = clampNum(val, 0, 0.95);
+      updateBrandLab();
+    }
+    function syncRhoBSlider(val) {
+      const el = document.getElementById('numRhoB');
+      if (el) el.value = val;
+      updateBrandLab();
+    }
+    function syncRhoBNum(val) {
+      const el = document.getElementById('sliderRhoB');
+      if (el) el.value = clampNum(val, 0, 0.90);
+      updateBrandLab();
+    }
+    function syncGammaSlider(val) {
+      const el = document.getElementById('numGammaNp');
+      if (el) el.value = val;
+      updateBrandLab();
+    }
+    function syncGammaNum(val) {
+      const el = document.getElementById('sliderGammaNp');
+      if (el) el.value = clampNum(val, 40, 200);
+      updateBrandLab();
+    }
+
+    function applyBrandPreset(name) {
+      const map = {
+        book:      { a0: 0.30, a1: 0.65, b: 0.30, g: 100, btn: 'presetBook' },
+        symmetric: { a0: 0.25, a1: 0.25, b: 0.25, g: 100, btn: 'presetSym' },
+        highB:     { a0: 0.20, a1: 0.55, b: 0.70, g: 120, btn: 'presetHighB' },
+        nearFull:  { a0: 0.40, a1: 0.90, b: 0.80, g: 100, btn: 'presetNearFull' }
+      };
+      const p = map[name];
+      if (!p) return;
+
+      ['presetBook', 'presetSym', 'presetHighB', 'presetNearFull'].forEach(function (id) {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle('is-active', id === p.btn);
+      });
+
+      const sets = [
+        ['sliderRhoA0', 'numRhoA0', p.a0],
+        ['sliderRhoA1', 'numRhoA1', p.a1],
+        ['sliderRhoB',  'numRhoB',  p.b],
+        ['sliderGammaNp', 'numGammaNp', p.g]
+      ];
+      sets.forEach(function (item) {
+        const s = document.getElementById(item[0]);
+        const n = document.getElementById(item[1]);
+        if (s) s.value = item[2];
+        if (n) n.value = item[2];
+      });
+      updateBrandLab();
+    }
+
+    // ═══ 3. PIRACY SIMULATOR (PROPOSITION 3.9) ════════════════════════════════
+    function updatePiracyLab() {
+      const sSig = document.getElementById('sliderSigma');
+      const sEta = document.getElementById('sliderEta');
+      if (!sSig || !sEta) return;
+
+      const sigma = clampNum(sSig.value, 0.50, 4.50);
+      const eta   = clampNum(sEta.value, 1, 10);
+
+      const vSig = document.getElementById('valSigma');
+      const vEta = document.getElementById('valEta');
+      if (vSig) vSig.textContent = sigma.toFixed(2);
+      if (vEta) vEta.textContent = eta.toFixed(0);
+
+      // Profits
+      const piN = 2 * sigma * eta * eta;
+      const piPBoth = 4 * eta * eta;
+      const piPOOnly = (1 + sigma) * eta * eta;
+      const piP = Math.max(piPBoth, piPOOnly);
+
+      const priceN = 2 * sigma * eta;
+      const priceP = piPBoth >= piPOOnly ? 2 * eta : (1 + sigma) * eta;
+      const buyersP = piPBoth >= piPOOnly ? 2 * eta : eta;
+
+      const kPiN = document.getElementById('kpiPiN');
+      const kPiP = document.getElementById('kpiPiP');
+      const kPrN = document.getElementById('kpiPriceN');
+      const kPrP = document.getElementById('kpiPriceP');
+      if (kPiN) kPiN.textContent = piN.toFixed(1);
+      if (kPiP) kPiP.textContent = piP.toFixed(1);
+      if (kPrN) kPrN.textContent = `قیمت: ${priceN.toFixed(1)} | شبکه: ${(2 * eta).toFixed(0)}`;
+      if (kPrP) kPrP.textContent = `قیمت: ${priceP.toFixed(1)} | خریدار: ${buyersP.toFixed(0)}`;
+
+      const verdict = document.getElementById('piracyVerdict');
+      if (verdict) {
+        const diff = piN - piP;
+        if (sigma >= 2) {
+          verdict.className = 'status-banner is-pine';
+          verdict.innerHTML = `چون <bdi dir="ltr">σ = ${sigma.toFixed(2)} ≥ 2</bdi> است، اثر مثبت شبکه بر افت فروش مستقیم غلبه می‌کند. استراتژی بهینه <strong>عدم قفل‌گذاری</strong> است و سود <bdi dir="ltr">${diff.toFixed(1)}</bdi> واحد بیشتر خواهد بود.`;
+        } else {
+          verdict.className = 'status-banner is-brick';
+          verdict.innerHTML = `چون <bdi dir="ltr">σ = ${sigma.toFixed(2)} &lt; 2</bdi> است، ارزش پشتیبانی برای جبران افت فروش کافی نیست. استراتژی بهینه <strong>قفل‌گذاری کامل</strong> است و سود آن <bdi dir="ltr">${Math.abs(diff).toFixed(1)}</bdi> واحد بالاتر است.`;
+        }
+      }
+
+      // Draw SVG Curves for sigma in [0.5, 4.5]
+      // x: 60..480 (w=420), y: 240..30 (h=210)
+      const maxPi = 9 * eta * eta; // at sigma=4.5, 2*4.5*eta^2 = 9*eta^2
+      const maxYEl = document.getElementById('piracyMaxY');
+      if (maxYEl) maxYEl.textContent = maxPi.toFixed(0);
+
+      const ptsN = [];
+      const ptsP = [];
+      for (let sg = 0.5; sg <= 4.51; sg += 0.2) {
+        const x = 60 + ((sg - 0.5) / 4.0) * 420;
+        const valN = 2 * sg * eta * eta;
+        const valP = Math.max(4 * eta * eta, (1 + sg) * eta * eta);
+        const yN = 240 - (valN / maxPi) * 210;
+        const yP = 240 - (valP / maxPi) * 210;
+        ptsN.push(`${x.toFixed(1)},${yN.toFixed(1)}`);
+        ptsP.push(`${x.toFixed(1)},${yP.toFixed(1)}`);
+      }
+      const lineN = document.getElementById('piracyLineN');
+      const lineP = document.getElementById('piracyLineP');
+      if (lineN) lineN.setAttribute('points', ptsN.join(' '));
+      if (lineP) lineP.setAttribute('points', ptsP.join(' '));
+
+      const curX = 60 + ((sigma - 0.5) / 4.0) * 420;
+      const curYN = 240 - (piN / maxPi) * 210;
+      const curYP = 240 - (piP / maxPi) * 210;
+      setElAttr('piracyCurLine', { x1: curX, x2: curX });
+      setElAttr('piracyDotN', { cx: curX, cy: curYN });
+      setElAttr('piracyDotP', { cx: curX, cy: curYP });
+    }
+
+    function syncSigmaSlider(val) {
+      const el = document.getElementById('numSigma');
+      if (el) el.value = val;
+      updatePiracyLab();
+    }
+    function syncSigmaNum(val) {
+      const el = document.getElementById('sliderSigma');
+      if (el) el.value = clampNum(val, 0.50, 4.50);
+      updatePiracyLab();
+    }
+    function syncEtaSlider(val) {
+      const el = document.getElementById('numEta');
+      if (el) el.value = val;
+      updatePiracyLab();
+    }
+    function syncEtaNum(val) {
+      const el = document.getElementById('sliderEta');
+      if (el) el.value = clampNum(val, 1, 10);
+      updatePiracyLab();
+    }
+
+    // ═══ 4. SHAREWARE SIMULATOR (PROPOSITION 3.12) ════════════════════════════
+    function updateSharewareLab() {
+      const sTh  = document.getElementById('sliderTheta');
+      const sPhi = document.getElementById('sliderPhi');
+      const sSig = document.getElementById('sliderShSigma');
+      if (!sTh || !sPhi || !sSig) return;
+
+      const theta = clampNum(sTh.value, 0.05, 0.90);
+      const phi   = clampNum(sPhi.value, 0, 60);
+      const sigma = clampNum(sSig.value, 0.50, 4.00);
+      const eta   = 5; // Fixed reference eta=5 for clean comparative scaling
+
+      const vTh  = document.getElementById('valTheta');
+      const vPhi = document.getElementById('valPhi');
+      const vSig = document.getElementById('valShSigma');
+      if (vTh)  vTh.textContent  = theta.toFixed(2);
+      if (vPhi) vPhi.textContent = phi.toFixed(0);
+      if (vSig) vSig.textContent = sigma.toFixed(2);
+
+      const cap  = 2 * eta * eta * theta; // 2 * 25 * theta = 50 * theta
+      const piN  = 2 * sigma * eta * eta;
+      const piP  = Math.max(4 * eta * eta, (1 + sigma) * eta * eta);
+      const piSh = piN + cap - phi;
+      const pF   = 2 * eta * (sigma + theta);
+      const pN   = 2 * eta * sigma;
+
+      const sub = document.getElementById('shThresholdSub');
+      if (sub) sub.innerHTML = `سقف مجاز هزینه: <bdi dir="ltr">2η²θ = ${cap.toFixed(1)}</bdi>`;
+
+      const phiLbl = document.getElementById('shPhiLabel');
+      const capLbl = document.getElementById('shCapLabel');
+      if (phiLbl) phiLbl.textContent = phi.toFixed(1);
+      if (capLbl) capLbl.textContent = cap.toFixed(1);
+
+      const maxBar = Math.max(60, cap);
+      const phiBar = document.getElementById('shPhiBar');
+      const capBar = document.getElementById('shCapBar');
+      if (phiBar) {
+        phiBar.style.width = `${Math.min(100, (phi / maxBar) * 100).toFixed(1)}%`;
+        phiBar.style.backgroundColor = phi < cap ? 'var(--data-2)' : 'var(--data-4)';
+      }
+      if (capBar) {
+        capBar.style.width = `${Math.min(100, (cap / maxBar) * 100).toFixed(1)}%`;
+      }
+
+      const kPf  = document.getElementById('kpiPf');
+      const kSh  = document.getElementById('kpiPiSh');
+      const kShN = document.getElementById('kpiShPiN');
+      const kShP = document.getElementById('kpiShPiP');
+      const kGain = document.getElementById('kpiShGain');
+      if (kPf)  kPf.textContent  = pF.toFixed(1);
+      if (kSh)  kSh.textContent  = piSh.toFixed(1);
+      if (kShN) kShN.textContent = piN.toFixed(1);
+      if (kShP) kShP.textContent = piP.toFixed(1);
+
+      const gain = piSh - piN;
+      if (kGain) {
+        kGain.textContent = `${gain >= 0 ? '+' : ''}${gain.toFixed(1)} نسبت به عدم قفل`;
+        kGain.className = 'kpi-delta ' + (gain > 0 ? 'delta-pos' : 'delta-neg');
+      }
+
+      const pfDelta = kPf ? kPf.nextElementSibling : null;
+      if (pfDelta) pfDelta.innerHTML = `نسبت به <bdi dir="ltr">p^n = ${pN.toFixed(1)}</bdi>`;
+
+      const verdict = document.getElementById('sharewareVerdict');
+      if (verdict) {
+        if (phi < cap && piSh >= piP) {
+          verdict.className = 'status-banner is-pine';
+          verdict.innerHTML = `شرط قضیه ۳.۱۲ برقرار است (<bdi dir="ltr">φ_r = ${phi.toFixed(1)} &lt; ${cap.toFixed(1)}</bdi>): عرضه نسخه Shareware سود خالص را به <bdi dir="ltr">${piSh.toFixed(1)}</bdi> می‌رساند و برترین گزینه است.`;
+        } else if (phi < cap && piSh < piP) {
+          verdict.className = 'status-banner is-gold';
+          verdict.innerHTML = `نسخه Shareware از عدم قفل‌گذاری بهتر است (<bdi dir="ltr">${piSh.toFixed(1)} &gt; ${piN.toFixed(1)}</bdi>)، اما چون <bdi dir="ltr">σ = ${sigma.toFixed(2)}</bdi> پایین است، قفل‌گذاری کامل (<bdi dir="ltr">π^p = ${piP.toFixed(1)}</bdi>) همچنان برتری دارد.`;
+        } else {
+          verdict.className = 'status-banner is-brick';
+          verdict.innerHTML = `شرط قضیه ۳.۱۲ نقض شده است (<bdi dir="ltr">φ_r = ${phi.toFixed(1)} ≥ ${cap.toFixed(1)}</bdi>): هزینه دستکاری نرم‌افزار بیشتر از رانت اضافی آن است و عرضه Shareware زیان‌ده خواهد بود.`;
+        }
+      }
+    }
+
+    function syncThetaSlider(val) {
+      const el = document.getElementById('numTheta');
+      if (el) el.value = val;
+      updateSharewareLab();
+    }
+    function syncThetaNum(val) {
+      const el = document.getElementById('sliderTheta');
+      if (el) el.value = clampNum(val, 0.05, 0.90);
+      updateSharewareLab();
+    }
+    function syncPhiSlider(val) {
+      const el = document.getElementById('numPhi');
+      if (el) el.value = val;
+      updateSharewareLab();
+    }
+    function syncPhiNum(val) {
+      const el = document.getElementById('sliderPhi');
+      if (el) el.value = clampNum(val, 0, 60);
+      updateSharewareLab();
+    }
+    function syncShSigmaSlider(val) {
+      const el = document.getElementById('numShSigma');
+      if (el) el.value = val;
+      updateSharewareLab();
+    }
+    function syncShSigmaNum(val) {
+      const el = document.getElementById('sliderShSigma');
+      if (el) el.value = clampNum(val, 0.50, 4.00);
+      updateSharewareLab();
+    }
+
+    // ═══ 5. INITIALIZATION & SCROLLYTELLING ENGINE ════════════════════════════
+    function renderAllMath() {
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (err) {
+          // Safe fallback if KaTeX encounters a node issue
+        }
+      }
+    }
+
+    function activateStep(i) {
+      const nodes = document.querySelectorAll('.scrolly .step');
+      nodes.forEach(function (n) { n.classList.remove('is-active'); });
+      if (nodes[i]) nodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+
+    function initPage() {
+      // Populate Scrollytelling Steps
+      const stepsEl = document.getElementById('steps');
+      if (stepsEl) {
+        STEPS.forEach(function (s, i) {
+          stepsEl.insertAdjacentHTML('beforeend',
+            `<div class="step" data-step="${i}" onclick="activateStep(${i})">` +
+              `<div class="step-card">` +
+                `<div class="step-idx">` +
+                  `<span class="step-badge">گام ${i + 1} / ${STEPS.length}</span>` +
+                `</div>` +
+                `<h3>${s.title}</h3>` +
+                `<p>${s.body}</p>` +
+                `<div class="step-formula-pill">$$${s.formula}$$</div>` +
+              `</div>` +
+            `</div>`
+          );
+        });
+      }
+
+      buildGraphic();
+      renderGraphic(0);
+
+      const nodes = document.querySelectorAll('.scrolly .step');
+      activateStep(0);
+
+      if (window.scrollama && nodes.length > 0) {
+        const sc = window.scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.52 })
+          .onStepEnter(function (resp) {
+            activateStep(resp.index);
+          });
+        window.addEventListener('resize', sc.resize);
+      } else if (nodes.length > 0) {
+        const io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) {
+              activateStep(parseInt(e.target.dataset.step, 10));
+            }
+          });
+        }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+        nodes.forEach(function (n) { io.observe(n); });
+      }
+
+      // In-flow reveal scenes (fire once)
+      const sceneObserver = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.scene').forEach(function (el) {
+        sceneObserver.observe(el);
+      });
+
+      // Initialize Simulators
+      updateBrandLab();
+      updatePiracyLab();
+      updateSharewareLab();
+
+      // Render KaTeX & Icons
+      renderAllMath();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPage);
+    } else {
+      initPage();
+    }
+    window.addEventListener('load', renderAllMath);
+  </script>
+</body>
+</html>
